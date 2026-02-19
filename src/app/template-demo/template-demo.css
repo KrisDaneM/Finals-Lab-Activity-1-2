@@ -1,0 +1,155 @@
+/* Reset body background */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e0eafc, #cfdef3); /* subtle page gradient */
+  min-height: 100vh;
+}
+
+/* Container: side-by-side layout */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px 20px;
+  flex-wrap: wrap; /* allows responsiveness on small screens */
+}
+
+/* Form card */
+form {
+  flex: 1 1 400px; /* allow shrinking and growing */
+  max-width: 480px;
+  padding: 30px 25px;
+  border-radius: 12px;
+  background: #f5f5f5; /* light form background */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  border: 1px solid #ddd;
+  transition: transform 0.3s ease;
+}
+
+/* Form heading */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Labels */
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Inputs, selects, textarea */
+.input-box,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.input-box::placeholder,
+textarea::placeholder {
+  color: #888;
+}
+
+.input-box:focus,
+select:focus,
+textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Radio buttons */
+.form-group input[type="radio"] {
+  margin-right: 6px;
+  accent-color: #007bff;
+}
+
+/* Submit button */
+.btn {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.btn:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Submitted data card */
+.submitted-card {
+  flex: 1 1 350px; /* allow it to grow/shrink next to form */
+  max-width: 400px;
+  padding: 25px;
+  background-color: #fefefe; /* white card */
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  color: #333;
+  font-weight: 600;
+  text-align: left;
+  opacity: 0;
+  transform: translateX(50px); /* slide in from right */
+  transition: all 0.5s ease;
+}
+
+/* Show card animation */
+.submitted-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Headings inside card */
+.submitted-card h3 {
+  margin-bottom: 15px;
+  color: #007bff;
+  text-align: center;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  form, .submitted-card {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 500px) {
+  .btn {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+}
